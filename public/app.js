@@ -41,6 +41,38 @@ async function api(path, options = {}) {
   return data;
 }
 
+async function loadStaticStore() {
+  const response = await fetch("./data/store.json");
+  if (!response.ok) throw new Error("Static catalog is unavailable");
+  return response.json();
+}
+
+async function loadProductData(params) {
+  try {
+    const [visible, catalog] = await Promise.all([
+      api(`/api/products?${params}`),
+      api("/api/products?category=all&search=")
+    ]);
+    return { visible, catalog };
+  } catch {
+    const store = await loadStaticStore();
+    const category = params.get("category") || "all";
+    const search = (params.get("search") || "").toLowerCase();
+    const products = store.products || [];
+    const filtered = products
+      .filter((product) => category === "all" || product.category === category)
+      .filter((product) => {
+        const haystack = `${product.name} ${product.category} ${product.description}`.toLowerCase();
+        return !search || haystack.includes(search);
+      });
+    const categories = [...new Set(products.map((product) => product.category))].sort();
+    return {
+      visible: { products: filtered, categories },
+      catalog: { products, categories }
+    };
+  }
+}
+
 async function loadAccountState() {
   if (!els.accountLink) return;
   try {
@@ -53,10 +85,7 @@ async function loadAccountState() {
 
 async function loadProducts() {
   const params = new URLSearchParams({ category: state.category, search: state.search });
-  const [visible, catalog] = await Promise.all([
-    api(`/api/products?${params}`),
-    api("/api/products?category=all&search=")
-  ]);
+  const { visible, catalog } = await loadProductData(params);
   state.products = visible.products;
   state.catalog = catalog.products;
   state.categories = visible.categories;

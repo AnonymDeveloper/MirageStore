@@ -65,3 +65,13 @@ PORT=4000 ADMIN_USERNAME=owner ADMIN_PASSWORD=my-secret-password node server.js
 - `DELETE /api/admin/users/:id` — удалить сотрудника, только `owner`.
 
 Демо-доступ администратора: логин `admin`, пароль `admin123`.
+
+## GitHub Pages
+
+Для GitHub Pages собирается статическая версия витрины:
+
+```bash
+npm run build:pages
+```
+
+Она публикует каталог и корзину без Node.js-бэкэнда. Аккаунты, заказы и админ-панель требуют локального или серверного Node.js-запуска.
