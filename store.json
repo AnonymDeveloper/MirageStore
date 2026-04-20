@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "id": "prd-001",
+      "name": "Urban Runner Sneakers",
+      "category": "Shoes",
+      "price": 12900,
+      "stock": 18,
+      "featured": true,
+      "description": "Lightweight everyday sneakers with breathable mesh and a grippy street sole.",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prd-002",
+      "name": "Merino Travel Hoodie",
+      "category": "Apparel",
+      "price": 8900,
+      "stock": 12,
+      "featured": true,
+      "description": "Soft, warm hoodie made for long days, layered fits, and compact packing.",
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prd-003",
+      "name": "Minimal Desk Lamp",
+      "category": "Home",
+      "price": 5600,
+      "stock": 21,
+      "featured": false,
+      "description": "Adjustable aluminum lamp with warm dimming for focused work and reading.",
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prd-004",
+      "name": "Weekend Duffel",
+      "category": "Bags",
+      "price": 14900,
+      "stock": 9,
+      "featured": true,
+      "description": "Structured carry-on duffel with laptop sleeve, shoe pocket, and water-resistant shell.",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prd-005",
+      "name": "Ceramic Coffee Set",
+      "category": "Home",
+      "price": 4200,
+      "stock": 30,
+      "featured": false,
+      "description": "Four hand-finished cups with a clean matte glaze and comfortable handle.",
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prd-006",
+      "name": "Noise Canceling Headphones",
+      "category": "Tech",
+      "price": 21900,
+      "stock": 15,
+      "featured": true,
+      "description": "Wireless headphones with adaptive noise control, clear calls, and 40-hour battery.",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "orders": [],
+  "customerUsers": [
+    {
+      "email": "userdeveloper@proton.me",
+      "displayName": "Владислав Булыгин",
+      "phone": "+79122796264",
+      "address": "Белинского 86",
+      "passwordSalt": "60f0b34b072113c83177fad08dcebe35",
+      "passwordHash": "39d0299de794cfbbea474580484760de46c3c326ae2a831d7692ebf2500d4fa4",
+      "id": "cus-c29b5987",
+      "createdAt": "2026-04-20T13:53:18.978Z",
+      "updatedAt": "2026-04-20T13:53:24.820Z"
+    }
+  ],
+  "adminUsers": [
+    {
+      "id": "usr-owner",
+      "username": "admin",
+      "displayName": "Owner",
+      "role": "owner",
+      "active": true,
+      "passwordSalt": "2cdfad700253e959110d12a9ed6f635f",
+      "passwordHash": "4a92fe6f5e81e720e4dc9bf1bceca7cb030a98b2ae3991729a45e3991280241e",
+      "createdAt": "2026-04-20T00:00:00.000Z"
+    }
+  ]
+}

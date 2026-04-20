@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админ-панель — Sales Suite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sales Suite">
+        <span class="brand-mark">S</span>
+        <span>Sales Suite</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы">
+        <a href="/">Магазин</a>
+        <a href="/admin.html">Рабочая область</a>
+      </nav>
+      <button class="cart-pill" id="logoutButton" type="button" hidden>Выйти</button>
+    </header>
+
+    <main>
+      <section class="login-screen" id="loginScreen">
+        <form class="login-form" id="loginForm">
+          <p class="eyebrow">Закрытый доступ</p>
+          <h1>Вход в админ-панель</h1>
+          <label>Логин<input name="username" required autocomplete="username" placeholder="admin" /></label>
+          <label>Пароль<input name="password" required type="password" autocomplete="current-password" placeholder="admin123" /></label>
+          <button class="primary-button" type="submit">Войти</button>
+          <p class="form-message" id="loginMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-section" id="adminPanel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Управление</p>
+            <h2>Админ-панель</h2>
+          </div>
+          <button class="secondary-button" id="refreshAdmin" type="button">Обновить</button>
+        </div>
+        <div class="metrics" id="adminMetrics"></div>
+        <div class="admin-grid">
+          <form class="product-form" id="productForm">
+            <h3>Добавить товар</h3>
+            <input name="name" required placeholder="Название" />
+            <input name="category" required placeholder="Категория" />
+            <input name="price" required type="number" min="0" step="100" placeholder="Цена в копейках" />
+            <input name="stock" required type="number" min="0" step="1" placeholder="Остаток" />
+            <input name="image" required placeholder="URL изображения" />
+            <textarea name="description" required placeholder="Описание"></textarea>
+            <label class="checkbox-line"><input name="featured" type="checkbox" /> Популярный товар</label>
+            <button class="primary-button" type="submit">Добавить</button>
+            <p class="form-message" id="productMessage" role="status"></p>
+          </form>
+          <div class="orders-panel">
+            <div class="panel-head">
+              <h3>Заказы</h3>
+              <button class="icon-button" id="refreshOrders" type="button" title="Обновить">↻</button>
+            </div>
+            <div class="orders-list" id="ordersList"></div>
+          </div>
+        </div>
+        <div class="admin-wide-grid">
+          <div class="orders-panel" id="productsPanel">
+            <div class="panel-head">
+              <h3>Товары</h3>
+              <button class="icon-button" id="refreshProducts" type="button" title="Обновить">↻</button>
+            </div>
+            <div class="products-admin-list" id="adminProducts"></div>
+          </div>
+          <div class="orders-panel" id="usersPanel" hidden>
+            <div class="panel-head">
+              <h3>Сотрудники</h3>
+              <button class="icon-button" id="refreshUsers" type="button" title="Обновить">↻</button>
+            </div>
+            <form class="user-form" id="userForm">
+              <input name="username" required placeholder="Логин" />
+              <input name="displayName" required placeholder="Имя" />
+              <input name="password" required type="password" minlength="6" placeholder="Пароль" />
+              <select name="role">
+                <option value="operator">Оператор</option>
+                <option value="manager">Менеджер</option>
+                <option value="owner">Владелец</option>
+              </select>
+              <button class="primary-button" type="submit">Добавить сотрудника</button>
+              <p class="form-message" id="userMessage" role="status"></p>
+            </form>
+            <div class="users-list" id="usersList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

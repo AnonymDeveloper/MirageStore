@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Аккаунт — Sales Suite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="account-page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sales Suite">
+        <span class="brand-mark">S</span>
+        <span>Sales Suite</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы">
+        <a href="/">Магазин</a>
+        <a href="/account.html">Аккаунт</a>
+      </nav>
+      <button class="cart-pill" id="logoutButton" type="button" hidden>Выйти</button>
+    </header>
+
+    <main>
+      <section class="account-screen" id="authScreen">
+        <div class="auth-shell">
+          <div>
+            <p class="eyebrow">Личный кабинет</p>
+            <h1>Войти в аккаунт</h1>
+            <p class="muted">Покупатели могут зарегистрироваться и видеть профиль. Администраторы входят тем же способом и получают доступ к рабочей области.</p>
+          </div>
+          <div class="auth-card">
+            <div class="mode-tabs" role="tablist" aria-label="Режим входа">
+              <button class="active" type="button" data-mode="login">Вход</button>
+              <button type="button" data-mode="register">Регистрация</button>
+            </div>
+
+            <form class="auth-form" id="loginForm">
+              <label>Email или логин<input name="identifier" required autocomplete="username" placeholder="email@example.com" /></label>
+              <label>Пароль<input name="password" required type="password" autocomplete="current-password" placeholder="Минимум 6 символов" /></label>
+              <button class="primary-button" type="submit">Войти</button>
+            </form>
+
+            <form class="auth-form" id="registerForm" hidden>
+              <label>Имя<input name="displayName" required autocomplete="name" placeholder="Анна Иванова" /></label>
+              <label>Email<input name="email" required type="email" autocomplete="email" placeholder="anna@example.com" /></label>
+              <label>Телефон<input name="phone" autocomplete="tel" placeholder="+7 900 000 00 00" /></label>
+              <label>Адрес<textarea name="address" autocomplete="street-address" placeholder="Город, улица, дом"></textarea></label>
+              <label>Пароль<input name="password" required type="password" minlength="6" autocomplete="new-password" placeholder="Минимум 6 символов" /></label>
+              <button class="primary-button" type="submit">Зарегистрироваться</button>
+            </form>
+            <p class="form-message" id="authMessage" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="account-panel" id="profileScreen" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Профиль</p>
+            <h2 id="profileTitle">Аккаунт</h2>
+          </div>
+          <a class="primary-link" id="adminAreaLink" href="/admin.html" hidden>Админ-панель</a>
+        </div>
+
+        <div class="profile-grid">
+          <form class="checkout-form" id="profileForm">
+            <h3>Данные профиля</h3>
+            <label>Имя<input name="displayName" required /></label>
+            <label>Email<input name="email" required type="email" /></label>
+            <label>Телефон<input name="phone" /></label>
+            <label>Адрес<textarea name="address"></textarea></label>
+            <label>Новый пароль<input name="password" type="password" minlength="6" placeholder="Оставьте пустым, если не меняете" /></label>
+            <button class="primary-button" type="submit">Сохранить профиль</button>
+            <p class="form-message" id="profileMessage" role="status"></p>
+          </form>
+
+          <div class="orders-panel">
+            <div class="panel-head">
+              <h3>Мои заказы</h3>
+              <button class="icon-button" id="refreshProfile" type="button" title="Обновить">↻</button>
+            </div>
+            <div class="orders-list" id="accountOrders"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/account.js" defer></script>
+  </body>
+</html>

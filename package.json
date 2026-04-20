@@ -1,0 +1,21 @@
+{
+  "name": "sales-suite",
+  "version": "1.0.0",
+  "description": "Full-stack sales website with catalog, cart, checkout, and admin backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "shop",
+    "sales",
+    "backend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

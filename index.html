@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sales Suite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#shop" aria-label="Sales Suite">
+        <span class="brand-mark">S</span>
+        <span>Sales Suite</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы">
+        <a href="#shop">Магазин</a>
+      </nav>
+      <div class="header-actions">
+        <a class="account-link" href="/account.html">Войти в аккаунт</a>
+        <button class="cart-pill" id="cartOpen" type="button" aria-label="Открыть корзину">
+          <span>Корзина</span>
+          <strong id="cartCount">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="shop">
+        <div class="hero-copy">
+          <p class="eyebrow">Онлайн-продажи без лишнего шума</p>
+          <h1>Sales Suite</h1>
+          <p>Каталог, корзина, оформление заказа и панель управления работают на одном локальном бэкэнде.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#catalog">Смотреть товары</a>
+            <a class="secondary-link" href="/account.html">Войти в аккаунт</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" id="catalog" aria-label="Фильтры каталога">
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Поиск по товарам" autocomplete="off" />
+        </div>
+        <div class="category-tabs" id="categoryTabs"></div>
+      </section>
+
+      <section class="catalog-grid" id="productGrid" aria-live="polite"></section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-panel">
+        <div class="panel-head">
+          <h2>Корзина</h2>
+          <button class="icon-button" id="cartClose" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+          <span>Итого</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+      </div>
+    </aside>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
