@@ -62,19 +62,7 @@
     }
   ],
   "orders": [],
-  "customerUsers": [
-    {
-      "email": "userdeveloper@proton.me",
-      "displayName": "Владислав Булыгин",
-      "phone": "+79122796264",
-      "address": "Белинского 86",
-      "passwordSalt": "60f0b34b072113c83177fad08dcebe35",
-      "passwordHash": "39d0299de794cfbbea474580484760de46c3c326ae2a831d7692ebf2500d4fa4",
-      "id": "cus-c29b5987",
-      "createdAt": "2026-04-20T13:53:18.978Z",
-      "updatedAt": "2026-04-20T13:53:24.820Z"
-    }
-  ],
+  "customerUsers": [],
   "adminUsers": [
     {
       "id": "usr-owner",
